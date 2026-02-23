@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSetup - Choose Your Role</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">AutoSetup</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li id="currencySelectorNavItem"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- User Type Selection -->
+    <section class="user-type-section">
+        <div class="container">
+            <div class="user-type-container">
+                <h1>Welcome to AutoSetup</h1>
+                <p class="subtitle">Select your role to continue</p>
+
+                <div class="user-type-cards">
+                    <!-- Client Card -->
+                    <div class="user-type-card client-card">
+                        <div class="card-icon">👤</div>
+                        <h2>I'm a Client</h2>
+                        <p>Manufacturing company looking to implement automation</p>
+                        <ul class="features-list">
+                            <li>✓ Learn about automation</li>
+                            <li>✓ Get cost estimates</li>
+                            <li>✓ Create account & get consultation</li>
+                            <li>✓ Connect with our team</li>
+                        </ul>
+                        <a href="client-login.html" class="btn-role">Continue as Client</a>
+                    </div>
+
+                    <!-- Admin Card -->
+                    <div class="user-type-card admin-card">
+                        <div class="card-icon">👨‍💼</div>
+                        <h2>I'm an Admin</h2>
+                        <p>AutoSetup team managing client relationships</p>
+                        <ul class="features-list">
+                            <li>✓ View client data</li>
+                            <li>✓ Make calls & send texts</li>
+                            <li>✓ Manage consultations</li>
+                            <li>✓ Track communications</li>
+                        </ul>
+                        <a href="admin-login.html" class="btn-role admin">Continue as Admin</a>
+                    </div>
+                </div>
+
+                <!-- Info Message -->
+                <div class="info-message">
+                    <p>🔒 Your data is secure. We use industry-standard encryption and OTP verification for admin access.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="session-manager.js"></script>
+    <script src="currency-converter.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCurrency();
+            const selectorContainer = document.getElementById('currencySelectorNavItem');
+            if (selectorContainer) {
+                selectorContainer.innerHTML = createCurrencySelector();
+            }
+        });
+    </script>
+</body>
+</html>

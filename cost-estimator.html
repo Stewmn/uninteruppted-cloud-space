@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Estimator - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><a href="index.html">AutoSetup</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="automation-setup.html">Learn</a></li>
+                <li><a href="equipment-details.html">Catalog</a></li>
+                <li><a href="cart.html" class="btn-primary">🛒 Cart</a></li>
+                <li id="currencySelectorNavItem"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Automation Cost Estimator</h1>
+            <p>Calculate the estimated cost and ROI for your automation setup</p>
+        </div>
+    </section>
+
+    <!-- Estimator Section -->
+    <section class="estimator-section">
+        <div class="container">
+            <div class="estimator-wrapper">
+                <!-- Estimator Form -->
+                <div class="estimator-form-container">
+                    <h2>Calculate Your Setup Cost</h2>
+                    <form id="estimatorForm">
+                        <!-- Industry Type -->
+                        <div class="form-group">
+                            <label for="industry">Industry Type *</label>
+                            <select id="industry" name="industry" required onchange="updateRecommendations()">
+                                <option value="">Select your industry</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="electronics">Electronics Manufacturing</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="pharmaceutical">Pharmaceutical</option>
+                                <option value="textile">Textile</option>
+                                <option value="metal">Metal & Machinery</option>
+                                <option value="chemical">Chemical</option>
+                                <option value="packaging">Packaging</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Company Size -->
+                        <div class="form-group">
+                            <label for="companySize">Company Size / Production Scale *</label>
+                            <select id="companySize" name="companySize" required onchange="updateRecommendations()">
+                                <option value="">Select company size</option>
+                                <option value="small">Small (< 50 employees)</option>
+                                <option value="medium">Medium (50-500 employees)</option>
+                                <option value="large">Large (500+ employees)</option>
+                            </select>
+                        </div>
+
+                        <!-- Current Annual Revenue -->
+                        <div class="form-group">
+                            <label for="revenue">Annual Revenue *</label>
+                            <select id="revenue" name="revenue" required onchange="updateRecommendations()">
+                                <option value="">Select revenue range</option>
+                                <option value="0-1m">$0 - $1 Million</option>
+                                <option value="1-10m">$1 - $10 Million</option>
+                                <option value="10-50m">$10 - $50 Million</option>
+                                <option value="50m+">$50 Million+</option>
+                            </select>
+                        </div>
+
+                        <!-- Select Components -->
+                        <div class="form-section">
+                            <h3>Select Components You Need</h3>
+                            <div class="checkbox-group">
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="robots" name="components" value="robots" onchange="calculateCost()">
+                                    <label for="robots">Robotic Systems</label>
+                                    <span class="component-cost" id="robots-cost"></span>
+                                </div>
+
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="conveyor" name="components" value="conveyor" onchange="calculateCost()">
+                                    <label for="conveyor">Conveyor Systems</label>
+                                    <span class="component-cost" id="conveyor-cost"></span>
+                                </div>
+
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="control" name="components" value="control" onchange="calculateCost()">
+                                    <label for="control">Control Systems (PLC/SCADA)</label>
+                                    <span class="component-cost" id="control-cost"></span>
+                                </div>
+
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="quality" name="components" value="quality" onchange="calculateCost()">
+                                    <label for="quality">Quality Control Systems</label>
+                                    <span class="component-cost" id="quality-cost"></span>
+                                </div>
+
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="software" name="components" value="software" onchange="calculateCost()">
+                                    <label for="software">Software Solutions (MES/ERP)</label>
+                                    <span class="component-cost" id="software-cost"></span>
+                                </div>
+
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="infrastructure" name="components" value="infrastructure" onchange="calculateCost()">
+                                    <label for="infrastructure">Infrastructure & Installation</label>
+                                    <span class="component-cost" id="infrastructure-cost"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Current Annual Labor Cost -->
+                        <div class="form-group">
+                            <label for="laborCost">Current Annual Labor Cost for Automation Target Areas ($)</label>
+                            <input 
+                                type="number" 
+                                id="laborCost" 
+                                name="laborCost" 
+                                placeholder="e.g., 500000"
+                                min="0"
+                                step="10000"
+                                onchange="calculateCost()"
+                            >
+                            <small class="hint">This helps calculate ROI and payback period</small>
+                        </div>
+
+                        <!-- Current Production Capacity -->
+                        <div class="form-group">
+                            <label for="production">Current Daily Production Capacity (Units)</label>
+                            <input 
+                                type="number" 
+                                id="production" 
+                                name="production" 
+                                placeholder="e.g., 1000"
+                                min="0"
+                                step="100"
+                            >
+                        </div>
+
+                        <!-- Budget Slider -->
+                        <div class="form-group">
+                            <label for="budget">Your Budget Range</label>
+                            <input 
+                                type="range" 
+                                id="budget" 
+                                name="budget" 
+                                min="0" 
+                                max="2000000" 
+                                step="50000"
+                                value="500000"
+                                onchange="updateBudgetDisplay()"
+                            >
+                            <div class="budget-display">
+                                Available Budget: <strong id="budgetAmount">$500,000</strong>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-calculate" onclick="calculateCost()">Calculate Estimate</button>
+                    </form>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="estimator-results-container">
+                    <div class="results-panel" id="resultsPanel" style="display: none;">
+                        <!-- Summary -->
+                        <div class="result-section summary">
+                            <h3>Setup Cost Summary</h3>
+                            <div class="cost-breakdown">
+                                <div class="cost-item">
+                                    <span>Equipment Costs</span>
+                                    <strong id="equipmentCost">$0</strong>
+                                </div>
+                                <div class="cost-item">
+                                    <span>Installation & Setup</span>
+                                    <strong id="installationCost">$0</strong>
+                                </div>
+                                <div class="cost-item subtext">
+                                    <span>(Including labor, testing, training)</span>
+                                </div>
+                                <div class="cost-item total">
+                                    <span>Total Initial Investment</span>
+                                    <strong id="totalCost">$0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Comparison -->
+                        <div class="result-section budget-fit" id="budgetFitSection">
+                            <h3>Budget Comparison</h3>
+                            <div class="budget-compare">
+                                <div class="budget-info">
+                                    <p>Estimated Cost: <strong id="budgetEstimate">$0</strong></p>
+                                    <p>Your Budget: <strong id="budgetLimit">$0</strong></p>
+                                    <p id="budgetStatus" class="status-message">Status</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ROI Section -->
+                        <div class="result-section roi" id="roiSection">
+                            <h3>Projected Returns</h3>
+                            <div class="roi-info">
+                                <div class="roi-item">
+                                    <label>Annual Savings (Labor)</label>
+                                    <strong id="annualSavings">$0</strong>
+                                </div>
+                                <div class="roi-item">
+                                    <label>Payback Period</label>
+                                    <strong id="paybackPeriod">0 months</strong>
+                                </div>
+                                <div class="roi-item">
+                                    <label>ROI (Year 1)</label>
+                                    <strong id="roiYear1">0%</strong>
+                                </div>
+                                <div class="roi-item">
+                                    <label>3-Year ROI</label>
+                                    <strong id="roi3Year">0%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="result-section recommendations">
+                            <h3>Recommendations</h3>
+                            <ul id="recommendationsList">
+                                <li>Additional robotic systems for enhanced efficiency</li>
+                                <li>Software integration for better monitoring</li>
+                                <li>Phased implementation approach</li>
+                            </ul>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="result-cta">
+                            <button class="btn-signup" onclick="window.location.href='signup.html'">Get Free Consultation</button>
+                            <button class="btn-download" onclick="downloadEstimate()">Download Report (PDF)</button>
+                        </div>
+                    </div>
+
+                    <!-- Initial Message -->
+                    <div class="results-placeholder" id="resultsPlaceholder">
+                        <div class="placeholder-content">
+                            <h3>💡 Select Your Options</h3>
+                            <p>Choose your industry, company size, and components above</p>
+                            <p>Then click "Calculate Estimate" to see personalized costs and ROI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information Section -->
+    <section class="estimator-info">
+        <div class="container">
+            <h2>How Our Estimator Works</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>1. Industry Analysis</h4>
+                    <p>We consider industry-specific requirements and best practices for your sector.</p>
+                </div>
+                <div class="info-item">
+                    <h4>2. Customized Components</h4>
+                    <p>Select only the automation components relevant to your needs.</p>
+                </div>
+                <div class="info-item">
+                    <h4>3. Cost Calculation</h4>
+                    <p>Detailed breakdown of equipment, installation, and training costs.</p>
+                </div>
+                <div class="info-item">
+                    <h4>4. ROI Projection</h4>
+                    <p>Realistic return calculations based on labor savings and productivity gains.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="session-manager.js"></script>
+    <script src="script.js"></script>
+    <script src="currency-converter.js"></script>
+    <script>
+        // Inject currency selector into navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const currencySelectorNavItem = document.getElementById('currencySelectorNavItem');
+                if (currencySelectorNavItem) {
+                    currencySelectorNavItem.innerHTML = createCurrencySelector();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

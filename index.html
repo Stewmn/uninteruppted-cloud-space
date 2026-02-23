@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSetup - Manufacturing Automation Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">AutoSetup</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="equipment-details.html">Catalog</a></li>
+                <li><a href="cart.html" class="btn-primary">🛒 Cart</a></li>
+                <li id="currencySelectorNavItem"></li>
+                <li><a href="user-type.html" class="btn-primary">Sign Up / Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Automate Your Manufacturing Business</h1>
+                <p>Streamline your operations with our intelligent automation solutions</p>
+                <a href="equipment-details.html" class="btn-large">Browse Equipment Catalog</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real AGV Featured Equipment -->
+    <section class="featured-agv-section">
+        <div class="container">
+            <h2>Autonomous Guided Vehicle in Action</h2>
+            <p class="section-subtitle">See our AGV systems transforming warehouse operations</p>
+            
+            <div class="agv-showcase">
+                <div class="agv-image-container">
+                    <img src="images/real-agv.jpg" alt="Real AGV carrying cargo in warehouse" class="agv-hero-image">
+                    <div class="agv-badge">🏭 Real-World Implementation</div>
+                </div>
+                
+                <div class="agv-features">
+                    <h3>Professional AGV System</h3>
+                    <p class="agv-description">Our state-of-the-art Autonomous Guided Vehicles are designed to handle real warehouse operations efficiently.</p>
+                    
+                    <div class="agv-capabilities">
+                        <div class="capability-item">
+                            <span class="capability-icon">📦</span>
+                            <div>
+                                <h4>Heavy Payload Capacity</h4>
+                                <p>Carries up to 1000kg with precision and safety</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <span class="capability-icon">🎯</span>
+                            <div>
+                                <h4>Precision Navigation</h4>
+                                <p>Advanced sensors for accurate pathfinding</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <span class="capability-icon">⚡</span>
+                            <div>
+                                <h4>Fast Deployment</h4>
+                                <p>Ready to operate within 2-3 weeks</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <span class="capability-icon">🔒</span>
+                            <div>
+                                <h4>Safety First</h4>
+                                <p>Multiple safety protocols and emergency stops</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="user-type.html" class="btn-large" style="margin-top: 1rem;">Get Your AGV System Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="equipment-carousel" class="carousel-section">
+        <div class="container">
+            <h2>Featured Automation Equipment</h2>
+            <p class="carousel-subtitle">Explore our range of AGV, robotic arms, and autonomous systems</p>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="previousImage()">❮</button>
+                <div class="carousel-content">
+                    <div class="carousel-images-track">
+                        <img src="images/agv-1.svg" alt="AGV 1" class="carousel-image active">
+                        <img src="images/agv-2.svg" alt="AGV 2" class="carousel-image">
+                        <img src="images/agv-3.svg" alt="AGV 3" class="carousel-image">
+                        <img src="images/agv-4.svg" alt="AGV 4" class="carousel-image">
+                        <img src="images/agv-5.svg" alt="AGV 5" class="carousel-image">
+                        <img src="images/agv-6.svg" alt="AGV 6" class="carousel-image">
+                        <img src="images/agv-7.svg" alt="AGV 7" class="carousel-image">
+                    </div>
+                    <div class="carousel-info">
+                        <h3 id="carousel-title">AGV System 1</h3>
+                        <p id="carousel-description">Advanced Guided Vehicle with autonomous navigation and intelligent routing capabilities.</p>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="nextImage()">❯</button>
+            </div>
+
+            <div class="carousel-indicators">
+                <span class="indicator active" onclick="goToImage(0)"></span>
+                <span class="indicator" onclick="goToImage(1)"></span>
+                <span class="indicator" onclick="goToImage(2)"></span>
+                <span class="indicator" onclick="goToImage(3)"></span>
+                <span class="indicator" onclick="goToImage(4)"></span>
+                <span class="indicator" onclick="goToImage(5)"></span>
+                <span class="indicator" onclick="goToImage(6)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Showcase Section -->
+    <section class="equipment-showcase-section">
+        <div class="container">
+            <h2>Complete Automation Solutions</h2>
+            <p class="section-subtitle">Discover our full range of industrial automation equipment</p>
+            
+            <div class="equipment-grid">
+                <!-- Cobots Section -->
+                <div class="equipment-card">
+                    <div class="equipment-image-placeholder cobot-bg">
+                        🤖
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Collaborative Robots (Cobots)</h3>
+                        <p>Safe and flexible robots designed to work alongside human operators in shared workspaces.</p>
+                        <ul class="equipment-features">
+                            <li>✓ Payload: 3-35kg</li>
+                            <li>✓ Safe human interaction</li>
+                            <li>✓ Easy programming</li>
+                            <li>✓ Quick deployment</li>
+                            <li>✓ Cost-effective solution</li>
+                        </ul>
+                        <div class="equipment-price">Starting at $45,000</div>
+                        <a href="equipment-details.html" class="btn-equipment">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Robotic Arms Section -->
+                <div class="equipment-card">
+                    <div class="equipment-image-placeholder arm-bg">
+                        ⚙️
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Industrial Robotic Arms</h3>
+                        <p>High-precision robotic arms for welding, assembly, painting, and material handling operations.</p>
+                        <ul class="equipment-features">
+                            <li>✓ Payload: 50-500kg</li>
+                            <li>✓ High speed & precision</li>
+                            <li>✓ 6-axis articulation</li>
+                            <li>✓ Multiple end-effectors</li>
+                            <li>✓ Industrial-grade durability</li>
+                        </ul>
+                        <div class="equipment-price">Starting at $80,000</div>
+                        <a href="equipment-details.html" class="btn-equipment">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- AMR Section -->
+                <div class="equipment-card">
+                    <div class="equipment-image-placeholder amr-bg">
+                        🚗
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Autonomous Mobile Robots (AMRs)</h3>
+                        <p>Intelligent mobile robots that navigate complex warehouse environments without predefined paths.</p>
+                        <ul class="equipment-features">
+                            <li>✓ Payload: 200-1000kg</li>
+                            <li>✓ AI-powered navigation</li>
+                            <li>✓ Self-optimizing routes</li>
+                            <li>✓ Real-time obstacle avoidance</li>
+                            <li>✓ Fleet management ready</li>
+                        </ul>
+                        <div class="equipment-price">Starting at $120,000</div>
+                        <a href="equipment-details.html" class="btn-equipment">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Vision Systems Section -->
+                <div class="equipment-card">
+                    <div class="equipment-image-placeholder vision-bg">
+                        📷
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Vision & Inspection Systems</h3>
+                        <p>AI-powered vision systems for quality control, defect detection, and precision measurements.</p>
+                        <ul class="equipment-features">
+                            <li>✓ 4K+ resolution</li>
+                            <li>✓ Real-time processing</li>
+                            <li>✓ AI defect detection</li>
+                            <li>✓ Data logging & reports</li>
+                            <li>✓ Integration ready</li>
+                        </ul>
+                        <div class="equipment-price">Starting at $35,000</div>
+                        <a href="equipment-details.html" class="btn-equipment">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Conveyor Systems Section -->
+                <div class="equipment-card">
+                    <div class="equipment-image-placeholder conveyor-bg">
+                        ⛓️
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Automated Conveyor Systems</h3>
+                        <p>Flexible and scalable conveyor systems for material transport, sorting, and assembly lines.</p>
+                        <ul class="equipment-features">
+                            <li>✓ Modular design</li>
+                            <li>✓ Variable speed control</li>
+                            <li>✓ Smart sorting capability</li>
+                            <li>✓ Low energy consumption</li>
+                            <li>✓ Easy maintenance</li>
+                        </ul>
+                        <div class="equipment-price">Starting at $25,000</div>
+                        <a href="equipment-details.html" class="btn-equipment">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- PLC Control Systems Section -->
+                <div class="equipment-card">
+                    <div class="equipment-image-placeholder plc-bg">
+                        🎛️
+                    </div>
+                    <div class="equipment-info">
+                        <h3>PLC Control & Monitoring</h3>
+                        <p>Advanced control systems and real-time monitoring dashboards for complete operational visibility.</p>
+                        <ul class="equipment-features">
+                            <li>✓ Real-time monitoring</li>
+                            <li>✓ Cloud connectivity</li>
+                            <li>✓ Predictive analytics</li>
+                            <li>✓ Remote management</li>
+                            <li>✓ Multi-system integration</li>
+                        </ul>
+                        <div class="equipment-price">Starting at $20,000</div>
+                        <a href="equipment-details.html" class="btn-equipment">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Why Automation Matters</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Increased Efficiency</h3>
+                    <p>Reduce manual work and boost productivity by up to 70%. Automation handles repetitive tasks quickly and accurately.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Cost Savings</h3>
+                    <p>Lower operational costs through reduced labor expenses and minimized errors. ROI typically achieved within 18-24 months.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Quality Control</h3>
+                    <p>Ensure consistent product quality with precise automated processes. Reduce defects and maintain high standards.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Scalability</h3>
+                    <p>Easily scale your production without proportionally increasing labor costs. Grow your business efficiently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Automation Solutions</h2>
+            
+            <!-- Detailed Assembly Line Automation Section -->
+            <div class="assembly-automation-section">
+                <div class="automation-header">
+                    <div class="automation-icon">🏭</div>
+                    <h3>Assembly Line Automation</h3>
+                </div>
+                
+                <div class="automation-content">
+                    <!-- Why Automation is Required -->
+                    <div class="automation-subsection">
+                        <h4>Why Automation is Required</h4>
+                        <ul class="automation-list">
+                            <li><strong>Increased Production Speed:</strong> Automated systems can perform assembly tasks 5-10x faster than manual labor, significantly boosting output capacity and meeting high market demands.</li>
+                            <li><strong>Consistency & Quality Control:</strong> Robots maintain precise tolerances every single time, eliminating human error and reducing defect rates to near-zero, ensuring premium product quality.</li>
+                            <li><strong>Cost Reduction in Long Term:</strong> While initial investment is significant, automation reduces labor costs by 40-60% over time through reduced headcount and minimized rework due to errors.</li>
+                            <li><strong>Worker Safety:</strong> Automation handles hazardous, repetitive, and physically demanding tasks, protecting workers from injuries and creating safer workplace environments.</li>
+                            <li><strong>Scalability & Flexibility:</strong> Modern robotic systems can be reprogrammed and reconfigured for different products within hours, allowing manufacturers to adapt quickly to market changes without major capital reinvestment.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Challenges in Manual Lines -->
+                    <div class="automation-subsection">
+                        <h4>Challenges in Manual Assembly Lines</h4>
+                        <div class="challenges-grid">
+                            <div class="challenge-box">
+                                <span class="challenge-icon">⚠️</span>
+                                <p><strong>High Labor Costs:</strong> Continuous salary, benefits, and training expenses that increase with inflation</p>
+                            </div>
+                            <div class="challenge-box">
+                                <span class="challenge-icon">❌</span>
+                                <p><strong>Human Errors:</strong> Product defects, inconsistencies, and quality variations leading to rework and customer complaints</p>
+                            </div>
+                            <div class="challenge-box">
+                                <span class="challenge-icon">⏱️</span>
+                                <p><strong>Limited Speed:</strong> Manual processes cannot match the throughput of automated systems, limiting revenue potential</p>
+                            </div>
+                            <div class="challenge-box">
+                                <span class="challenge-icon">👥</span>
+                                <p><strong>Worker Fatigue & Safety:</strong> Repetitive motions cause injuries, fatigue reduces concentration and quality during long shifts</p>
+                            </div>
+                            <div class="challenge-box">
+                                <span class="challenge-icon">📉</span>
+                                <p><strong>Skill Shortage:</strong> Difficulty in hiring and retaining skilled workers, productivity dependent on workforce availability</p>
+                            </div>
+                            <div class="challenge-box">
+                                <span class="challenge-icon">🔄</span>
+                                <p><strong>Slow Adaptation:</strong> Retraining workers for new products is time-consuming and costly compared to reprogramming machines</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pros and Cons -->
+                    <div class="automation-subsection">
+                        <h4>Pros and Cons of Assembly Line Automation</h4>
+                        <div class="pros-cons-grid">
+                            <div class="pros-box">
+                                <h5>✅ Advantages</h5>
+                                <ul>
+                                    <li>Higher production speed & capacity</li>
+                                    <li>Consistent product quality</li>
+                                    <li>Reduced operational costs (40-60%)</li>
+                                    <li>Fewer defects & rework needed</li>
+                                    <li>Better worker safety</li>
+                                    <li>24/7 operation capability</li>
+                                    <li>Reduced material waste</li>
+                                    <li>Faster ROI in high-volume production</li>
+                                </ul>
+                            </div>
+                            <div class="cons-box">
+                                <h5>⚠️ Challenges</h5>
+                                <ul>
+                                    <li>High initial capital investment</li>
+                                    <li>Requires process redesign</li>
+                                    <li>Need for specialized technicians</li>
+                                    <li>Less flexible for small production runs</li>
+                                    <li>Setup & configuration time</li>
+                                    <li>Potential job displacement concerns</li>
+                                    <li>Maintenance & downtime risks</li>
+                                    <li>Slower ROI for low-volume products</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Readiness Factors -->
+                    <div class="automation-subsection">
+                        <h4>Factors to Prepare Before Automation Implementation</h4>
+                        <div class="readiness-checklist">
+                            <div class="readiness-item">
+                                <input type="checkbox" disabled>
+                                <span><strong>Process Documentation:</strong> Map out all assembly steps, specifications, and quality standards in detail</span>
+                            </div>
+                            <div class="readiness-item">
+                                <input type="checkbox" disabled>
+                                <span><strong>Facility Infrastructure:</strong> Ensure adequate floor space, power supply, ventilation, and structural support for automated equipment</span>
+                            </div>
+                            <div class="readiness-item">
+                                <input type="checkbox" disabled>
+                                <span><strong>Budget & Financing:</strong> Secure funding for equipment, installation, training, and contingency reserves (typically 15-30% above quoted costs)</span>
+                            </div>
+                            <div class="readiness-item">
+                                <input type="checkbox" disabled>
+                                <span><strong>Technical Expertise:</strong> Hire or train personnel who can program, maintain, and troubleshoot automated systems</span>
+                            </div>
+                            <div class="readiness-item">
+                                <input type="checkbox" disabled>
+                                <span><strong>Supply Chain Alignment:</strong> Ensure raw material consistent quality and supply reliability to maximize automation benefits</span>
+                            </div>
+                            <div class="readiness-item">
+                                <input type="checkbox" disabled>
+                                <span><strong>Investment Justification:</strong> Calculate ROI based on current production volume, labor costs, and market projections</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="automation-cta">
+                        <a href="cost-estimator.html" class="btn-calculate-requirements">
+                            📊 Calculate Your Requirements
+                        </a>
+                        <p class="cta-subtitle">Get a customized automation plan and cost estimate for your facility</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Service Cards -->
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Process Automation</h3>
+                    <p>Automated workflows for manufacturing processes including welding, painting, and packaging.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Monitoring & Analytics</h3>
+                    <p>Real-time monitoring dashboards to track production metrics and optimize operations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI-Powered Solutions</h3>
+                    <p>Machine learning systems for predictive maintenance and quality control.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔌</div>
+                    <h3>Integration Services</h3>
+                    <p>Seamless integration with existing systems and legacy equipment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile Access</h3>
+                    <p>Monitor and control operations from anywhere using our mobile application.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Manufacturing?</h2>
+            <p>Join thousands of companies already benefiting from automation</p>
+            <a href="equipment-details.html" class="btn-large">View Our Equipment Catalog</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+            <p>Empowering Manufacturing Through Innovation</p>
+        </div>
+    </footer>
+
+    <script src="session-manager.js"></script>
+    <script src="currency-converter.js"></script>
+    <script>
+        // Inject currency selector into navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const currencySelectorNavItem = document.getElementById('currencySelectorNavItem');
+                if (currencySelectorNavItem) {
+                    currencySelectorNavItem.innerHTML = createCurrencySelector();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

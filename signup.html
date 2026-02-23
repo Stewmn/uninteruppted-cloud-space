@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><a href="index.html">AutoSetup</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="equipment-details.html">Catalog</a></li>
+                <li><a href="cart.html" class="btn-primary">🛒 Cart</a></li>
+                <li id="currencySelectorNavItem"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Signup Section -->
+    <section class="signup-section">
+        <div class="container">
+            <div class="signup-wrapper">
+                <div class="signup-container">
+                    <h2>Create Your Account</h2>
+                    <p class="signup-subtitle">Join AutoSetup for manufacturing automation solutions</p>
+                    
+                    <form id="signupForm" class="signup-form" onsubmit="handleSignup(event)">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="fullname">Full Name *</label>
+                            <input 
+                                type="text" 
+                                id="fullname" 
+                                name="fullname" 
+                                placeholder="Enter your full name"
+                                required
+                                minlength="3"
+                                maxlength="50"
+                            >
+                            <small class="error-message" id="fullname-error"></small>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                            <small class="error-message" id="email-error"></small>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="Enter your phone number"
+                                pattern="[0-9+\-\s\(\)]+"
+                                required
+                            >
+                            <small class="hint">Include country code (e.g., +1-123-456-7890)</small>
+                            <small class="error-message" id="phone-error"></small>
+                        </div>
+
+                        <!-- Company Name -->
+                        <div class="form-group">
+                            <label for="company">Company Name *</label>
+                            <input 
+                                type="text" 
+                                id="company" 
+                                name="company" 
+                                placeholder="Enter your company name"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                            >
+                            <small class="error-message" id="company-error"></small>
+                        </div>
+
+                        <!-- Industry Type -->
+                        <div class="form-group">
+                            <label for="industry">Industry Type *</label>
+                            <select id="industry" name="industry" required>
+                                <option value="">Select your industry</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="electronics">Electronics Manufacturing</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="pharmaceutical">Pharmaceutical</option>
+                                <option value="textile">Textile</option>
+                                <option value="metal">Metal & Machinery</option>
+                                <option value="chemical">Chemical</option>
+                                <option value="packaging">Packaging</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <small class="error-message" id="industry-error"></small>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Create a password"
+                                required
+                                minlength="8"
+                            >
+                            <small class="hint">Minimum 8 characters, include uppercase, lowercase, number and special character</small>
+                            <div class="password-strength">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <small class="error-message" id="password-error"></small>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password *</label>
+                            <input 
+                                type="password" 
+                                id="confirm-password" 
+                                name="confirm-password" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <small class="error-message" id="confirm-password-error"></small>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-group checkbox">
+                            <input 
+                                type="checkbox" 
+                                id="terms" 
+                                name="terms" 
+                                required
+                            >
+                            <label for="terms">I agree to the Terms & Conditions</label>
+                            <small class="error-message" id="terms-error"></small>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit">Create Account</button>
+
+                        <!-- Login Link -->
+                        <p class="login-link">Already have an account? <a href="#">Log In</a></p>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        <p>Account created successfully! Check your email for verification.</p>
+                    </div>
+                </div>
+
+                <!-- Benefits Container -->
+                <div class="signup-benefits">
+                    <h3>Why Sign Up?</h3>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <div>
+                            <h4>Free Consultation</h4>
+                            <p>Get personalized recommendations for your facility</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <div>
+                            <h4>Cost Estimation</h4>
+                            <p>Receive detailed ROI calculations</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <div>
+                            <h4>Expert Support</h4>
+                            <p>24/7 dedicated customer support</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <div>
+                            <h4>Product Demos</h4>
+                            <p>Access to live product demonstrations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="session-manager.js"></script>
+    <script src="script.js"></script>
+    <script src="currency-converter.js"></script>
+    <script>
+        // Inject currency selector into navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const currencySelectorNavItem = document.getElementById('currencySelectorNavItem');
+                if (currencySelectorNavItem) {
+                    currencySelectorNavItem.innerHTML = createCurrencySelector();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

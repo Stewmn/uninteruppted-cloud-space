@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Handling Equipment - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">AutoSetup</div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="cart.html" class="btn-primary">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+                <li id="currencySelectorNavItem"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Material Handling Equipment Catalog</h1>
+            <p>Browse our complete range of industrial material handling solutions with detailed specifications</p>
+        </div>
+    </section>
+
+    <!-- Equipment Listings -->
+    <section class="equipment-catalog">
+        <div class="container">
+            <div class="equipment-filters">
+                <input type="text" id="searchEquip" placeholder="Search equipment..." class="search-input">
+                <select id="categoryFilter" class="category-select">
+                    <option value="">All Categories</option>
+                    <option value="conveyor">Conveyors</option>
+                    <option value="lift">Lifting Equipment</option>
+                    <option value="robot">Robotic Systems</option>
+                </select>
+            </div>
+
+            <div class="equipment-list">
+                <!-- Equipment 1: Automated Conveyor System -->
+                <div class="equipment-item" data-category="conveyor">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-1">
+                            <span class="equipment-emoji">⛓️</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Automated Conveyor System Pro</h3>
+                        <p class="equipment-price" data-price-usd="28500">$28,500</p>
+                        <p class="equipment-description">Heavy-duty automated conveyor with variable speed control and smart sorting capabilities for assembly lines.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Max Capacity:</strong> 500 kg/hour</li>
+                                <li><strong>Length:</strong> 15-30 meters (configurable)</li>
+                                <li><strong>Speed Range:</strong> 10-100 m/min</li>
+                                <li><strong>Power:</strong> 5-10 kW</li>
+                                <li><strong>Material:</strong> Stainless Steel/Carbon Steel</li>
+                                <li><strong>Warranty:</strong> 3 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Automated Conveyor System Pro', 28500)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 2: Hydraulic Forklift -->
+                <div class="equipment-item" data-category="lift">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-2">
+                            <span class="equipment-emoji">🏗️</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Hydraulic Forklift 3000</h3>
+                        <p class="equipment-price" data-price-usd="18900">$18,900</p>
+                        <p class="equipment-description">Precision hydraulic forklift with dual mast system for warehouse and manufacturing operations.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Load Capacity:</strong> 3,000 kg</li>
+                                <li><strong>Max Lift Height:</strong> 4.5 meters</li>
+                                <li><strong>Lifting Speed:</strong> 0.5 m/s</li>
+                                <li><strong>Tire Type:</strong> Auto/Pneumatic</li>
+                                <li><strong>Motor:</strong> Electric/Gas Option</li>
+                                <li><strong>Warranty:</strong> 2 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Hydraulic Forklift 3000', 18900)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 3: Pallet Jack -->
+                <div class="equipment-item" data-category="lift">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-3">
+                            <span class="equipment-emoji">🚚</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Electric Pallet Jack Pro</h3>
+                        <p class="equipment-price" data-price-usd="7200">$7,200</p>
+                        <p class="equipment-description">Lightweight electric pallet jack for quick material movement in tight warehouse spaces.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Load Capacity:</strong> 2,500 kg</li>
+                                <li><strong>Platform Size:</strong> 1.2m x 0.8m</li>
+                                <li><strong>Battery Type:</strong> Lithium-Ion/Lead-Acid</li>
+                                <li><strong>Range per Charge:</strong> 30-50 km</li>
+                                <li><strong>Charging Time:</strong> 4-6 hours</li>
+                                <li><strong>Warranty:</strong> 18 months</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Electric Pallet Jack Pro', 7200)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 4: Robotic Arm for Palletizing -->
+                <div class="equipment-item" data-category="robot">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-4">
+                            <span class="equipment-emoji">🤖</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Robotic Palletizer Arm X6</h3>
+                        <p class="equipment-price" data-price-usd="95000">$95,000</p>
+                        <p class="equipment-description">6-axis collaborative robotic arm designed specifically for palletizing and depalletizing operations.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Payload:</strong> 200 kg</li>
+                                <li><strong>Reach:</strong> 2.7 meters</li>
+                                <li><strong>Speed:</strong> 2.5 m/s</li>
+                                <li><strong>Repeatability:</strong> ±0.3 mm</li>
+                                <li><strong>Power Consumption:</strong> 3.5 kW</li>
+                                <li><strong>Warranty:</strong> 5 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Robotic Palletizer Arm X6', 95000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 5: Overhead Crane System -->
+                <div class="equipment-item" data-category="lift">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-5">
+                            <span class="equipment-emoji">🏭</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Overhead Bridge Crane 10T</h3>
+                        <p class="equipment-price" data-price-usd="125000">$125,000</p>
+                        <p class="equipment-description">Professional overhead bridge crane system for heavy-duty lifting in manufacturing facilities.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Load Capacity:</strong> 10,000 kg</li>
+                                <li><strong>Span Width:</strong> 12 meters (custom available)</li>
+                                <li><strong>Lift Height:</strong> Up to 8 meters</li>
+                                <li><strong>Hoisting Speed:</strong> 5-10 m/min</li>
+                                <li><strong>Power Supply:</strong> 380V 3-phase</li>
+                                <li><strong>Warranty:</strong> 5 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Overhead Bridge Crane 10T', 125000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 6: AGV Self-Driving Cart -->
+                <div class="equipment-item" data-category="robot">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-6">
+                            <span class="equipment-emoji">🚗</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Autonomous Guided Vehicle (AGV)</h3>
+                        <p class="equipment-price" data-price-usd="85000">$85,000</p>
+                        <p class="equipment-description">AI-powered autonomous guided vehicle for material transport with obstacle avoidance and fleet management.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Payload:</strong> 1,000 kg</li>
+                                <li><strong>Max Speed:</strong> 1.5 m/s</li>
+                                <li><strong>Battery Range:</strong> 40 km per charge</li>
+                                <li><strong>Charging Time:</strong> 2-3 hours</li>
+                                <li><strong>Navigation:</strong> LIDAR + AI</li>
+                                <li><strong>Warranty:</strong> 3 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Autonomous Guided Vehicle (AGV)', 85000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 7: Stacker Crane -->
+                <div class="equipment-item" data-category="lift">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-7">
+                            <span class="equipment-emoji">📦</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Automated Stacker Crane</h3>
+                        <p class="equipment-price" data-price-usd="145000">$145,000</p>
+                        <p class="equipment-description">High-speed automated stacker crane for warehouse automation with precision positioning and high-density storage.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Load Capacity:</strong> 1,500 kg</li>
+                                <li><strong>Max Height:</strong> 15 meters</li>
+                                <li><strong>Aisle Width:</strong> 2.2 meters</li>
+                                <li><strong>Cycle Time:</strong> 45-60 seconds</li>
+                                <li><strong>Positioning Accuracy:</strong> ±10 mm</li>
+                                <li><strong>Warranty:</strong> 5 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Automated Stacker Crane', 145000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 8: Sorting System -->
+                <div class="equipment-item" data-category="conveyor">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-8">
+                            <span class="equipment-emoji">🔀</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>AI-Powered Sorting System</h3>
+                        <p class="equipment-price" data-price-usd="65000">$65,000</p>
+                        <p class="equipment-description">Machine vision-based sorting system with AI for rapid parcel and product sorting with 99.5% accuracy.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Throughput:</strong> 1,200 items/hour</li>
+                                <li><strong>Item Size:</strong> 10cm - 50cm</li>
+                                <li><strong>Vision System:</strong> 4K Camera Array</li>
+                                <li><strong>Processing Power:</strong> AI GPU</li>
+                                <li><strong>Accuracy:</strong> 99.5%</li>
+                                <li><strong>Warranty:</strong> 3 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('AI-Powered Sorting System', 65000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 9: Collaborative Mobile Manipulator -->
+                <div class="equipment-item" data-category="robot">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-9">
+                            <span class="equipment-emoji">⚙️</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Collaborative Mobile Manipulator</h3>
+                        <p class="equipment-price" data-price-usd="110000">$110,000</p>
+                        <p class="equipment-description">Mobile robotic platform with integrated collaborative arm for flexible material handling and task automation.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Arm Payload:</strong> 5 kg</li>
+                                <li><strong>Mobile Capacity:</strong> 100 kg</li>
+                                <li><strong>Max Speed:</strong> 1.4 m/s</li>
+                                <li><strong>Battery Runtime:</strong> 8-10 hours</li>
+                                <li><strong>Reach:</strong> 2.2 meters</li>
+                                <li><strong>Warranty:</strong> 4 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Collaborative Mobile Manipulator', 110000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipment 10: Vertical Lift Module -->
+                <div class="equipment-item" data-category="lift">
+                    <div class="equipment-item-image">
+                        <div class="image-placeholder gradient-10">
+                            <span class="equipment-emoji">📬</span>
+                        </div>
+                    </div>
+                    <div class="equipment-item-content">
+                        <h3>Vertical Lift Module (VLM)</h3>
+                        <p class="equipment-price" data-price-usd="35000">$35,000</p>
+                        <p class="equipment-description">Compact vertical storage and retrieval system for optimized warehouse space utilization with automatic picking.</p>
+                        <div class="specifications">
+                            <h4>Specifications:</h4>
+                            <ul>
+                                <li><strong>Storage Capacity:</strong> 500-1000 bins</li>
+                                <li><strong>Height:</strong> 2.2 meters</li>
+                                <li><strong>Access Speed:</strong> 8 seconds per bin</li>
+                                <li><strong>Load per Bin:</strong> 50 kg</li>
+                                <li><strong>Footprint:</strong> 1.5m x 1.0m</li>
+                                <li><strong>Warranty:</strong> 5 years</li>
+                            </ul>
+                        </div>
+                        <div class="equipment-actions">
+                            <input type="number" min="1" value="1" class="qty-input">
+                            <button class="btn-add-cart" onclick="addToCart('Vertical Lift Module (VLM)', 35000)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup Material Handling Solutions. All rights reserved.</p>
+            <p>Professional Industrial Equipment for Modern Manufacturing</p>
+        </div>
+    </footer>
+
+    <script src="cart-manager.js"></script>
+    <script>
+        // Update cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+
+        function addToCart(productName, price) {
+            const qtyInput = event.target.previousElementSibling;
+            const quantity = parseInt(qtyInput.value) || 1;
+            const cartItem = {
+                id: Date.now(),
+                name: productName,
+                price: price,
+                quantity: quantity
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(cartItem);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            updateCartCount();
+            alert(productName + ' added to cart!');
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.length;
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Search functionality
+        document.getElementById('searchEquip').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const items = document.querySelectorAll('.equipment-item');
+            items.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                item.style.display = title.includes(searchTerm) ? 'grid' : 'none';
+            });
+        });
+
+        // Filter functionality
+        document.getElementById('categoryFilter').addEventListener('change', function() {
+            const category = this.value;
+            const items = document.querySelectorAll('.equipment-item');
+            items.forEach(item => {
+                if (!category || item.dataset.category === category) {
+                    item.style.display = 'grid';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <script src="currency-converter.js"></script>
+    <script>
+        // Inject currency selector into navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const currencySelectorNavItem = document.getElementById('currencySelectorNavItem');
+                if (currencySelectorNavItem) {
+                    currencySelectorNavItem.innerHTML = createCurrencySelector();
+                }
+                updateAllPrices();
+            }, 100);
+        });
+
+        // Update addToCart to use currency-aware price
+        window.addToCart = function(productName, priceInUSD) {
+            const qtyInput = event.target.previousElementSibling;
+            const quantity = parseInt(qtyInput.value) || 1;
+            const cartItem = {
+                id: Date.now(),
+                name: productName,
+                price: priceInUSD,
+                quantity: quantity
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push(cartItem);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            updateCartCount();
+            alert(productName + ' added to cart!');
+        };
+    </script>
+</body>
+</html>
