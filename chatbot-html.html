@@ -1,0 +1,34 @@
+<!-- Chatbot Modal Structure -->
+<div id="chatbotModal" class="modal">
+    <div class="chatbot-window">
+        <div class="chat-header">
+            <div>
+                <h3>🤖 AutoSetup AI Assistant</h3>
+                <p class="chat-header-subtitle">Available 24/7</p>
+            </div>
+            <button class="close-chat" onclick="closeChatBot()">✕</button>
+        </div>
+        
+        <div id="chatMessages">
+            <!-- Messages will be populated here -->
+        </div>
+        
+        <div class="chat-input-area">
+            <input 
+                type="text" 
+                id="chatInput" 
+                placeholder="Ask me anything..." 
+                autocomplete="off"
+            >
+            <button class="send-message-btn" onclick="sendMessage()" title="Send message">
+                ➤
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Chat Icon -->
+<div class="chatbot-icon" onclick="openChatBot()" title="Open AI Assistant">
+    💬
+    <span class="chatbot-badge">24</span>
+</div>

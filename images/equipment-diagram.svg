@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0f9ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e0f2fe;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="roboticArm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e5e7eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9ca3af;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="deepShadow">
+      <feDropShadow dx="2" dy="6" stdDeviation="8" flood-opacity="0.4"/>
+    </filter>
+    
+    <filter id="lightGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#bgGradient3)"/>
+  
+  <!-- Animated background circles -->
+  <circle cx="200" cy="200" r="150" fill="#8b5cf6" opacity="0.05"/>
+  <circle cx="1700" cy="850" r="200" fill="#2563eb" opacity="0.05"/>
+  
+  <!-- Left: Vacuum/Pneumatic System -->
+  <g transform="translate(300, 300)">
+    <!-- Main cylinder body -->
+    <rect x="-40" y="0" width="80" height="200" fill="url(#metalGradient)" filter="url(#deepShadow)" rx="5"/>
+    
+    <!-- Piston rod -->
+    <line x1="0" y1="200" x2="0" y2="320" stroke="#7c3aed" stroke-width="8" stroke-linecap="round" filter="url(#deepShadow)"/>
+    <circle cx="0" cy="320" r="15" fill="#6d28d9" filter="url(#lightGlow)"/>
+    
+    <!-- Ports -->
+    <circle cx="-35" cy="50" r="8" fill="#f59e0b" filter="url(#deepShadow)"/>
+    <circle cx="35" cy="50" r="8" fill="#f59e0b" filter="url(#deepShadow)"/>
+    
+    <!-- Connection pipes -->
+    <line x1="-35" y1="50" x2="-80" y2="50" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+    <line x1="35" y1="50" x2="80" y2="50" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Pressure gauge -->
+    <circle cx="-80" cy="50" r="25" fill="white" filter="url(#deepShadow)"/>
+    <circle cx="-80" cy="50" r="22" fill="#f3f4f6"/>
+    <text x="-80" y="55" font-size="12" fill="#374151" text-anchor="middle" font-weight="bold">8 BAR</text>
+    
+    <!-- Label -->
+    <text x="0" y="380" font-size="20" font-weight="bold" fill="#6d28d9" text-anchor="middle">Pneumatic Actuator</text>
+  </g>
+  
+  <!-- Center: Advanced Robot with multiple axes -->
+  <g transform="translate(960, 250)">
+    <!-- Base platform -->
+    <rect x="-100" y="300" width="200" height="30" fill="url(#metalGradient)" filter="url(#deepShadow)" rx="3"/>
+    <rect x="-80" y="330" width="160" height="40" fill="#6b7280" filter="url(#deepShadow)"/>
+    
+    <!-- Joint 1 - waist rotation -->
+    <circle cx="0" cy="300" r="28" fill="url(#roboticArm)" filter="url(#deepShadow)"/>
+    
+    <!-- Shoulder link -->
+    <g transform="translate(0, 300)">
+      <!-- Shoulder joint -->
+      <circle cx="0" cy="-40" r="22" fill="url(#roboticArm)" filter="url(#deepShadow)"/>
+      <line x1="0" y1="-18" x2="0" y2="-62" stroke="#7c3aed" stroke-width="18" stroke-linecap="round" filter="url(#deepShadow)"/>
+      
+      <!-- Upper arm -->
+      <line x1="0" y1="-62" x2="80" y2="-140" stroke="#6d28d9" stroke-width="16" stroke-linecap="round" filter="url(#deepShadow)"/>
+      <circle cx="80" cy="-140" r="16" fill="#7c3aed" filter="url(#deepShadow)"/>
+      
+      <!-- Forearm -->
+      <line x1="80" y1="-124" x2="150" y2="-200" stroke="#6d28d9" stroke-width="14" stroke-linecap="round" filter="url(#deepShadow)"/>
+      <circle cx="150" cy="-200" r="14" fill="#7c3aed" filter="url(#deepShadow)"/>
+      
+      <!-- Wrist -->
+      <line x1="150" y1="-186" x2="160" y2="-250" stroke="#5b21b6" stroke-width="10" stroke-linecap="round" filter="url(#deepShadow)"/>
+      <circle cx="167" cy="-260" r="12" fill="#7c3aed" filter="url(#deepShadow)"/>
+      
+      <!-- Tool interface plate -->
+      <rect x="155" y="-268" width="24" height="16" fill="#6d28d9" filter="url(#deepShadow)" rx="2"/>
+    </g>
+    
+    <!-- Motion indicator paths (showing movement) -->
+    <path d="M 80 160 Q 100 140 120 160" stroke="#a78bfa" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.6"/>
+    <path d="M 150 140 Q 160 110 170 140" stroke="#a78bfa" stroke-width="2" fill="none" stroke-dasharray="5,5" opacity="0.6"/>
+    
+    <!-- Label -->
+    <text x="0" y="380" font-size="22" font-weight="bold" fill="#6d28d9" text-anchor="middle">6-Axis Robot Arm</text>
+  </g>
+  
+  <!-- Right: Vision Inspection System -->
+  <g transform="translate(1650, 250)">
+    <!-- Mounting bracket -->
+    <rect x="-50" y="-40" width="100" height="40" fill="url(#metalGradient)" filter="url(#deepShadow)" rx="3"/>
+    
+    <!-- Camera body -->
+    <rect x="-35" y="10" width="70" height="80" fill="#1f2937" filter="url(#deepShadow)" rx="4"/>
+    
+    <!-- Lens -->
+    <circle cx="0" cy="30" r="25" fill="#111827"/>
+    <circle cx="0" cy="30" r="20" fill="#0f172a"/>
+    <circle cx="-6" cy="24" r="8" fill="#60a5fa" filter="url(#lightGlow)"/>
+    <circle cx="6" cy="36" r="6" fill="#3b82f6" filter="url(#lightGlow)"/>
+    
+    <!-- Focus ring -->
+    <circle cx="0" cy="30" r="22" fill="none" stroke="#4b5563" stroke-width="1" stroke-dasharray="2,4"/>
+    
+    <!-- Status indicator -->
+    <circle cx="20" cy="70" r="6" fill="#10b981" filter="url(#lightGlow)"/>
+    
+    <!-- Connection cable -->
+    <line x1="-15" y1="90" x2="-60" y2="150" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/>
+    <line x1="15" y1="90" x2="60" y2="150" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Light ring around camera -->
+    <circle cx="0" cy="30" r="30" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.4"/>
+    <circle cx="0" cy="30" r="35" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.2"/>
+    
+    <!-- Label -->
+    <text x="0" y="200" font-size="22" font-weight="bold" fill="#6d28d9" text-anchor="middle">Vision System</text>
+  </g>
+  
+  <!-- Bottom left: Electrical control -->
+  <g transform="translate(250, 700)">
+    <!-- Control cabinet -->
+    <rect x="-60" y="0" width="120" height="180" fill="#1f2937" filter="url(#deepShadow)" rx="5"/>
+    
+    <!-- Door -->
+    <rect x="-55" y="10" width="110" height="160" fill="#111827" rx="3"/>
+    
+    <!-- Circuit breakers -->
+    <rect x="-45" y="30" width="25" height="30" fill="#374151" rx="2"/>
+    <circle cx="-35" cy="45" r="6" fill="#6b7280"/>
+    
+    <rect x="0" y="30" width="25" height="30" fill="#374151" rx="2"/>
+    <circle cx="10" cy="45" r="6" fill="#6b7280"/>
+    
+    <rect x="45" y="30" width="25" height="30" fill="#374151" rx="2"/>
+    <circle cx="55" cy="45" r="6" fill="#6b7280"/>
+    
+    <!-- Indicator lights -->
+    <circle cx="-45" cy="90" r="7" fill="#10b981" filter="url(#lightGlow)"/>
+    <circle cx="0" cy="90" r="7" fill="#10b981" filter="url(#lightGlow)"/>
+    <circle cx="45" cy="90" r="7" fill="#6b7280"/>
+    
+    <!-- Power switch -->
+    <rect x="-20" y="120" width="40" height="35" fill="#374151" rx="2"/>
+    <circle cx="0" cy="135" r="10" fill="#ef4444" filter="url(#lightGlow)"/>
+    
+    <!-- Label -->
+    <text x="0" y="175" font-size="16" font-weight="bold" fill="#6b7280" text-anchor="middle">Control Panel</text>
+  </g>
+  
+  <!-- Bottom center: Data Analytics -->
+  <g transform="translate(960, 700)">
+    <!-- Monitor stand -->
+    <ellipse cx="0" cy="180" rx="80" ry="20" fill="#6b7280" filter="url(#deepShadow)"/>
+    
+    <!-- Monitor base -->
+    <rect x="-60" y="150" width="120" height="30" fill="#4b5563" filter="url(#deepShadow)"/>
+    
+    <!-- Screen -->
+    <rect x="-90" y="20" width="180" height="130" fill="#0f172a" filter="url(#deepShadow)" rx="8"/>
+    <rect x="-85" y="25" width="170" height="120" fill="#111827" rx="6"/>
+    
+    <!-- Data visualization -->
+    <line x1="-70" y1="95" x2="-50" y2="65" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="-50" y1="65" x2="-30" y2="85" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="-30" y1="85" x2="-10" y2="55" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="-10" y1="55" x2="10" y2="75" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="10" y1="75" x2="30" y2="45" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="30" y1="45" x2="50" y2="70" stroke="#3b82f6" stroke-width="3"/>
+    <line x1="50" y1="70" x2="70" y2="50" stroke="#3b82f6" stroke-width="3"/>
+    
+    <!-- Grid lines -->
+    <line x1="-60" y1="120" x2="60" y2="120" stroke="#374151" stroke-width="0.5"/>
+    <line x1="-60" y1="100" x2="60" y2="100" stroke="#374151" stroke-width="0.5"/>
+    <line x1="-60" y1="80" x2="60" y2="80" stroke="#374151" stroke-width="0.5"/>
+    <line x1="-60" y1="60" x2="60" y2="60" stroke="#374151" stroke-width="0.5"/>
+    
+    <!-- Status text -->
+    <text x="-75" y="145" font-size="10" fill="#6b7280" font-family="monospace">Analytics Dashboard</text>
+    
+    <!-- Label -->
+    <text x="0" y="200" font-size="20" font-weight="bold" fill="#2563eb" text-anchor="middle">Real-Time Data</text>
+  </g>
+  
+  <!-- Bottom right: Sensor Network -->
+  <g transform="translate(1700, 700)">
+    <!-- Central hub -->
+    <circle cx="0" cy="80" r="28" fill="url(#roboticArm)" filter="url(#deepShadow)"/>
+    <circle cx="0" cy="80" r="20" fill="#7c3aed"/>
+    <text x="0" y="90" font-size="12" fill="white" text-anchor="middle" font-weight="bold">HUB</text>
+    
+    <!-- Connected sensors -->
+    <!-- Top left sensor -->
+    <line x1="-12" y1="68" x2="-50" y2="30" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="-60" cy="20" r="12" fill="#a78bfa" filter="url(#lightGlow)"/>
+    
+    <!-- Top right sensor -->
+    <line x1="12" y1="68" x2="50" y2="30" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="60" cy="20" r="12" fill="#a78bfa" filter="url(#lightGlow)"/>
+    
+    <!-- Bottom left sensor -->
+    <line x1="-15" y1="92" x2="-50" y2="140" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="-60" cy="150" r="12" fill="#a78bfa" filter="url(#lightGlow)"/>
+    
+    <!-- Bottom right sensor -->
+    <line x1="15" y1="92" x2="50" y2="140" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="60" cy="150" r="12" fill="#a78bfa" filter="url(#lightGlow)"/>
+    
+    <!-- Signal waves -->
+    <circle cx="0" cy="80" r="45" fill="none" stroke="#a78bfa" stroke-width="1" opacity="0.4" stroke-dasharray="3,3"/>
+    <circle cx="0" cy="80" r="60" fill="none" stroke="#a78bfa" stroke-width="1" opacity="0.2" stroke-dasharray="3,3"/>
+    
+    <!-- Label -->
+    <text x="0" y="200" font-size="20" font-weight="bold" fill="#6d28d9" text-anchor="middle">IoT Sensors</text>
+  </g>
+</svg>

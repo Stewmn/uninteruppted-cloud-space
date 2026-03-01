@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart & Invoice - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">AutoSetup</div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="equipment-details.html">Catalog</a></li>
+                <li><a href="cart.html" class="btn-primary">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+                <li id="currencySelectorNavItem"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Shopping Cart & Invoice</h1>
+            <p>Review your selected equipment and complete your purchase</p>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="equipment-catalog">
+        <div class="container">
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-section">
+                    <h2 style="margin-bottom: 2rem;">Your Cart</h2>
+                    <div id="cartItems">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Billing Summary -->
+                <div class="billing-panel">
+                    <div class="billing-section-title">Order Summary</div>
+                    
+                    <div id="billingSummary">
+                        <!-- Summary will be calculated here -->
+                    </div>
+
+                    <div class="billing-row" style="margin-top: 1.5rem;">
+                        <span>Subtotal</span>
+                        <span class="billing-value" id="subtotal">$0.00</span>
+                    </div>
+
+                    <div class="billing-row">
+                        <span>Shipping (Standard)</span>
+                        <span class="billing-value" id="shipping">$150.00</span>
+                    </div>
+
+                    <div class="billing-row">
+                        <span>Tax (10%)</span>
+                        <span class="billing-value" id="taxAmount">$0.00</span>
+                    </div>
+
+                    <div class="billing-row total">
+                        <span>Total Amount</span>
+                        <span class="billing-value" id="totalAmount">$150.00</span>
+                    </div>
+
+                    <button class="checkout-btn" onclick="proceedToInvoice()">Proceed to Billing</button>
+                    <a href="equipment-details.html" class="btn-add-cart" style="display: block; text-align: center; margin-top: 1rem; background: rgba(255,255,255,0.2); text-decoration: none;">← Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invoice Section -->
+    <section class="equipment-catalog" id="invoiceSection" style="display: none;">
+        <div class="container">
+            <button class="print-btn" onclick="window.print()">🖨️ Print Invoice</button>
+            
+            <div class="invoice-container">
+                <!-- Invoice Header -->
+                <div class="invoice-header">
+                    <div class="invoice-company">
+                        <div class="invoice-company-name">AutoSetup</div>
+                        <div class="invoice-company-details">
+                            <p>Professional Industrial Equipment Solutions</p>
+                            <p>Email: sales@autosetup.com</p>
+                            <p>Phone: +1 (555) 123-4567</p>
+                            <p>Address: 456 Industrial Way, Tech City, TC 12345</p>
+                        </div>
+                    </div>
+                    <div class="invoice-info">
+                        <div style="margin-bottom: 1.5rem;">
+                            <div class="invoice-label">INVOICE #</div>
+                            <div class="invoice-value" id="invoiceNumber"></div>
+                        </div>
+                        <div>
+                            <div class="invoice-label">DATE</div>
+                            <div class="invoice-value" id="invoiceDate"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Details -->
+                <div class="invoice-details">
+                    <div class="invoice-detail-block">
+                        <h4>Bill To:</h4>
+                        <p id="billToName">Customer Name</p>
+                        <p id="billToEmail">customer@email.com</p>
+                        <p id="billToPhone">Phone Number</p>
+                        <p id="billToAddress">Address</p>
+                    </div>
+                    <div class="invoice-detail-block">
+                        <h4>Shipping To:</h4>
+                        <p id="shipToName">Customer Name</p>
+                        <p id="shipToAddress">Address</p>
+                        <p id="shipToCity">City</p>
+                        <p id="shipToPostal">Postal Code</p>
+                    </div>
+                </div>
+
+                <!-- Items Table -->
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Equipment</th>
+                            <th style="text-align: center;">Quantity</th>
+                            <th style="text-align: right;">Unit Price</th>
+                            <th style="text-align: right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceItems">
+                        <!-- Items will be populated here -->
+                    </tbody>
+                </table>
+
+                <!-- Invoice Summary -->
+                <div class="invoice-summary">
+                    <div class="invoice-summary-table">
+                        <div class="invoice-summary-row">
+                            <span>Subtotal</span>
+                            <span id="invoiceSubtotal">$0.00</span>
+                        </div>
+                        <div class="invoice-summary-row">
+                            <span>Shipping (Standard)</span>
+                            <span id="invoiceShipping">$150.00</span>
+                        </div>
+                        <div class="invoice-summary-row">
+                            <span>Tax (10%)</span>
+                            <span id="invoiceTax">$0.00</span>
+                        </div>
+                        <div class="invoice-summary-row total">
+                            <span>TOTAL DUE</span>
+                            <span id="invoiceTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Footer -->
+                <div class="invoice-footer">
+                    <h4 style="color: var(--dark-color); margin-top: 2rem;">PAYMENT TERMS</h4>
+                    <p>Payment is due within 30 days of invoice date.</p>
+                    <p style="margin-top: 1rem; font-style: italic;">Thank you for your business! We look forward to serving you.</p>
+                    <p style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                        AutoSetup © 2026 | All Rights Reserved | www.autosetup.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+            <p>Secure Checkout & Professional Billing</p>
+        </div>
+    </footer>
+
+    <script src="cart-manager.js"></script>
+    <script>
+        // Initialize cart on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            calculateTotals();
+            updateCartCount();
+        });
+
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your Cart is Empty</h3>
+                        <p>Add some equipment to get started</p>
+                        <a href="equipment-details.html" class="btn-large">Browse Equipment</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>Quantity: <strong>${item.quantity}</strong></p>
+                            <div style="margin-top: 0.5rem; display: flex; gap: 1rem;">
+                                <span style="color: var(--text-light);">Unit: $${item.price.toLocaleString()}</span>
+                                <span class="cart-item-price">Total: $${itemTotal.toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="remove-item-btn" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+        }
+
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+            calculateTotals();
+            updateCartCount();
+        }
+
+        function calculateTotals() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+
+            const shipping = 150;
+            const tax = Math.round(subtotal * 0.1 * 100) / 100;
+            const total = subtotal + shipping + tax;
+
+            // Update billing panel
+            document.getElementById('subtotal').textContent = '$' + subtotal.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('shipping').textContent = '$' + shipping.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('taxAmount').textContent = '$' + tax.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('totalAmount').textContent = '$' + total.toLocaleString('en-US', {minimumFractionDigits: 2});
+
+            // Update invoice
+            document.getElementById('invoiceSubtotal').textContent = '$' + subtotal.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('invoiceShipping').textContent = '$' + shipping.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('invoiceTax').textContent = '$' + tax.toLocaleString('en-US', {minimumFractionDigits: 2});
+            document.getElementById('invoiceTotal').textContent = '$' + total.toLocaleString('en-US', {minimumFractionDigits: 2});
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.length;
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function proceedToInvoice() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            // Generate invoice number
+            const invoiceNumber = 'INV-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 100000).toString().padStart(5, '0');
+            const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Set invoice details
+            document.getElementById('invoiceNumber').textContent = invoiceNumber;
+            document.getElementById('invoiceDate').textContent = today;
+
+            // Get customer info from session
+            const clientSession = JSON.parse(sessionStorage.getItem('clientSession'));
+            if (clientSession) {
+                document.getElementById('billToName').textContent = clientSession.name || 'Valued Customer';
+                document.getElementById('billToEmail').textContent = clientSession.email || 'customer@email.com';
+                document.getElementById('shipToName').textContent = clientSession.name || 'Valued Customer';
+            }
+
+            // Populate invoice items
+            let invoiceItemsHtml = '';
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                invoiceItemsHtml += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td style="text-align: center;">${item.quantity}</td>
+                        <td style="text-align: right;">${formatPriceWithCurrency(item.price)}</td>
+                        <td style="text-align: right;">${formatPriceWithCurrency(itemTotal)}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('invoiceItems').innerHTML = invoiceItemsHtml;
+
+            // Show invoice section
+            document.querySelector('.cart-container').style.display = 'none';
+            document.getElementById('invoiceSection').style.display = 'block';
+
+            // Smooth scroll to invoice
+            setTimeout(() => {
+                document.getElementById('invoiceSection').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+    </script>
+
+    <script src="currency-converter.js"></script>
+    <script src="cart-manager.js"></script>
+    <script>
+        // Inject currency selector into navbar
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const currencySelectorNavItem = document.getElementById('currencySelectorNavItem');
+                if (currencySelectorNavItem) {
+                    currencySelectorNavItem.innerHTML = createCurrencySelector();
+                }
+                loadCart();
+                calculateTotals();
+                updateCartCount();
+            }, 100);
+        });
+
+        // Override loadCart to use currency formatting
+        window.loadCart = function() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your Cart is Empty</h3>
+                        <p>Add some equipment to get started</p>
+                        <a href="equipment-details.html" class="btn-large">Browse Equipment</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>Quantity: <strong>${item.quantity}</strong></p>
+                            <div style="margin-top: 0.5rem; display: flex; gap: 1rem;">
+                                <span style="color: var(--text-light);">Unit: ${formatPriceWithCurrency(item.price)}</span>
+                                <span class="cart-item-price">Total: ${formatPriceWithCurrency(itemTotal)}</span>
+                            </div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="remove-item-btn" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = html;
+        };
+
+        // Override calculateTotals to use currency formatting
+        window.calculateTotals = function() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+
+            const shipping = 150;
+            const tax = Math.round(subtotal * 0.1 * 100) / 100;
+            const total = subtotal + shipping + tax;
+
+            // Update billing panel
+            document.getElementById('subtotal').textContent = formatPriceWithCurrency(subtotal);
+            document.getElementById('shipping').textContent = formatPriceWithCurrency(shipping);
+            document.getElementById('taxAmount').textContent = formatPriceWithCurrency(tax);
+            document.getElementById('totalAmount').textContent = formatPriceWithCurrency(total);
+
+            // Update invoice
+            document.getElementById('invoiceSubtotal').textContent = formatPriceWithCurrency(subtotal);
+            document.getElementById('invoiceShipping').textContent = formatPriceWithCurrency(shipping);
+            document.getElementById('invoiceTax').textContent = formatPriceWithCurrency(tax);
+            document.getElementById('invoiceTotal').textContent = formatPriceWithCurrency(total);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="container">
+            <div class="admin-logo">AutoSetup Admin</div>
+            <div class="admin-nav-items">
+                <div class="admin-welcome">
+                    Welcome, <span id="adminEmail"></span>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard Section -->
+    <section class="admin-section">
+        <div class="container">
+            <!-- Sidebar Navigation -->
+            <div class="admin-sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-item active" onclick="switchTab('dashboard')">
+                        <span class="menu-icon">📊</span>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('clients')">
+                        <span class="menu-icon">👥</span>
+                        <span>Clients</span>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('communications')">
+                        <span class="menu-icon">💬</span>
+                        <span>Communications</span>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('leads')">
+                        <span class="menu-icon">🎯</span>
+                        <span>Leads</span>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('reports')">
+                        <span class="menu-icon">📈</span>
+                        <span>Reports</span>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('settings')">
+                        <span class="menu-icon">⚙️</span>
+                        <span>Settings</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="admin-content">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="admin-tab active">
+                    <div class="tab-header">
+                        <h2>Dashboard Overview</h2>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h4>Total Clients</h4>
+                                <p class="stat-number" id="totalClients">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <h4>Pending Calls</h4>
+                                <p class="stat-number" id="pendingCalls">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <h4>Completed Calls</h4>
+                                <p class="stat-number" id="completedCalls">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h4>Total Est. Value</h4>
+                                <p class="stat-number" id="totalValue">$0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Recent Signups</h3>
+                        <div class="activity-list" id="recentActivity">
+                            <p class="empty-message">No recent signups</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clients Tab -->
+                <div id="clients-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>Client Database</h2>
+                        <div class="tab-actions">
+                            <input type="text" id="clientSearch" placeholder="Search by name, email, company..." onkeyup="searchClients()">
+                            <button class="btn-small" onclick="exportClients()">📥 Export</button>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Filters -->
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-group">
+                                <label for="filterIndustry">Filter by Industry:</label>
+                                <select id="filterIndustry" onchange="applyFilters()">
+                                    <option value="">All Industries</option>
+                                    <option value="Pharmaceuticals">Pharmaceuticals</option>
+                                    <option value="Chemical">Chemical</option>
+                                    <option value="Automotive">Automotive</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Metal Fabrication">Metal Fabrication</option>
+                                    <option value="Food & Beverage">Food & Beverage</option>
+                                    <option value="Packaging">Packaging</option>
+                                    <option value="Textiles">Textiles</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filterCostRange">Filter by Cost Range:</label>
+                                <select id="filterCostRange" onchange="applyFilters()">
+                                    <option value="">All Costs</option>
+                                    <option value="0-50000">$0 - $50K</option>
+                                    <option value="50000-150000">$50K - $150K</option>
+                                    <option value="150000-300000">$150K - $300K</option>
+                                    <option value="300000+">$300K+</option>
+                                </select>
+                            </div>
+                            <button class="btn-small" onclick="resetFilters()">🔄 Reset Filters</button>
+                        </div>
+                    </div>
+
+                    <div class="clients-list">
+                        <table class="clients-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Company</th>
+                                    <th>Industry</th>
+                                    <th>Est. Cost</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTableBody">
+                                <tr class="empty-row">
+                                    <td colspan="7" class="empty-message">No clients registered yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Communications Tab -->
+                <div id="communications-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>Client Communications</h2>
+                        <div class="tab-actions">
+                            <select id="commFilter" onchange="filterCommunications()">
+                                <option value="">All Communications</option>
+                                <option value="call">Calls</option>
+                                <option value="sms">SMS</option>
+                                <option value="email">Email</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Send Communication -->
+                    <div class="comm-sender">
+                        <h3>Send Communication</h3>
+                        <form id="commForm" onsubmit="handleSendCommunication(event)">
+                            <div class="comm-form-row">
+                                <div class="form-group">
+                                    <label for="commClient">Select Client *</label>
+                                    <select id="commClient" required>
+                                        <option value="">Choose a client...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="commType">Communication Type *</label>
+                                    <select id="commType" required onchange="switchCommType()">
+                                        <option value="">Select type...</option>
+                                        <option value="call">Phone Call</option>
+                                        <option value="sms">SMS Text</option>
+                                        <option value="email">Email</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Call Section -->
+                            <div id="callSection" class="comm-section" style="display: none;">
+                                <div class="form-group">
+                                    <label for="callNotes">Call Notes</label>
+                                    <textarea id="callNotes" placeholder="Enter call details, duration, outcome..." rows="4"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="callStatus">Call Status</label>
+                                    <select id="callStatus">
+                                        <option value="completed">Completed</option>
+                                        <option value="scheduled">Scheduled</option>
+                                        <option value="missed">Missed</option>
+                                        <option value="callback">Callback Needed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- SMS Section -->
+                            <div id="smsSection" class="comm-section" style="display: none;">
+                                <div class="form-group">
+                                    <label for="smsMessage">SMS Message *</label>
+                                    <textarea id="smsMessage" placeholder="Enter your SMS message..." maxlength="160" rows="3" oninput="updateSMSCount()"></textarea>
+                                    <div class="char-count">
+                                        <span id="charCount">0</span>/160 characters
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Section -->
+                            <div id="emailSection" class="comm-section" style="display: none;">
+                                <div class="form-group">
+                                    <label for="emailSubject">Subject *</label>
+                                    <input type="text" id="emailSubject" placeholder="Enter email subject...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emailBody">Message *</label>
+                                    <textarea id="emailBody" placeholder="Enter email message..." rows="6"></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Send Communication</button>
+                        </form>
+                    </div>
+
+                    <!-- Communication History -->
+                    <div class="comm-history">
+                        <h3>Communication History</h3>
+                        <div class="history-list" id="commHistoryList">
+                            <p class="empty-message">No communications yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leads Tab -->
+                <div id="leads-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>Lead Management</h2>
+                        <div class="tab-actions">
+                            <select id="leadFilter" onchange="filterLeads()">
+                                <option value="">All Leads</option>
+                                <option value="hot">Hot</option>
+                                <option value="warm">Warm</option>
+                                <option value="cold">Cold</option>
+                                <option value="converted">Converted</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="leads-list">
+                        <table class="leads-table">
+                            <thead>
+                                <tr>
+                                    <th>Client Name</th>
+                                    <th>Company</th>
+                                    <th>Est. Value</th>
+                                    <th>Lead Status</th>
+                                    <th>Last Contact</th>
+                                    <th>Next Action</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadsTableBody">
+                                <tr class="empty-row">
+                                    <td colspan="7" class="empty-message">No leads available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>Reports & Analytics</h2>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Client Sign-ups (Last 30 Days)</h3>
+                            <div class="report-content">
+                                <p class="report-stat">0</p>
+                                <p class="report-label">New signups</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Conversion Rate</h3>
+                            <div class="report-content">
+                                <p class="report-stat">0%</p>
+                                <p class="report-label">Lead conversion</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Avg. Response Time</h3>
+                            <div class="report-content">
+                                <p class="report-stat">0h</p>
+                                <p class="report-label">To client inquiry</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Total Communications</h3>
+                            <div class="report-content">
+                                <p class="report-stat" id="totalComms">0</p>
+                                <p class="report-label">Calls, SMS, Emails</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <h3>Export Reports</h3>
+                        <button class="btn-secondary" onclick="exportReportCSV()">📊 Export as CSV</button>
+                        <button class="btn-secondary" onclick="exportReportPDF()">📄 Export as PDF</button>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h2>Admin Settings</h2>
+                    </div>
+
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3>Account Settings</h3>
+                            <div class="setting-item">
+                                <label>Admin Email</label>
+                                <p id="settingsEmail"></p>
+                            </div>
+                            <div class="setting-item">
+                                <label>Last Login</label>
+                                <p id="lastLogin">-</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Data Management</h3>
+                            <p class="setting-description">Manage your admin account data</p>
+                            <button class="btn-secondary" onclick="downloadMyData()">📥 Download My Data</button>
+                        </div>
+
+                        <div class="settings-section danger-zone">
+                            <h3>⚠️ Danger Zone</h3>
+                            <p class="setting-description">Logout from this device</p>
+                            <button class="btn-danger" onclick="handleLogout()">🚪 Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Detail Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Client Details</h2>
+            <div id="clientModalContent">
+                <!-- Will be populated dynamically -->
+            </div>
+            <div class="modal-actions">
+                <button onclick="closeModal()" class="btn-secondary">Close</button>
+                <button onclick="editClient()" class="btn-primary">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="admin-auth.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

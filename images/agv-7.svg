@@ -1,0 +1,14 @@
+<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="agvGrad7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0369a1;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <line x1="10" y1="140" x2="190" y2="140" stroke="#999" stroke-width="2"/>
+  <path d="M 40 75 Q 35 75 35 80 L 35 115 Q 35 120 40 120 L 160 120 Q 165 120 165 115 L 165 80 Q 165 75 160 75 Z" fill="url(#agvGrad7)"/>
+  <rect x="40" y="50" width="120" height="25" rx="5" fill="#0369a1"/>
+  <circle cx="48" cy="125" r="8" fill="#333"/><circle cx="152" cy="125" r="8" fill="#333"/><circle cx="76" cy="125" r="8" fill="#333"/><circle cx="124" cy="125" r="8" fill="#333"/>
+  <circle cx="60" cy="55" r="3" fill="#10b981"/><circle cx="100" cy="55" r="3" fill="#f59e0b"/><circle cx="140" cy="55" r="3" fill="#ef4444"/>
+  <polygon points="100,65 105,72 95,72" fill="#fff"/>
+</svg>

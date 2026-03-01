@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><a href="index.html">AutoSetup</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="user-type.html">Back to Selection</a></li>
+                <li id="currencySelectorNavItem"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-wrapper">
+                <!-- Login Form -->
+                <div class="login-container">
+                    <div class="login-header">
+                        <h2>Client Login</h2>
+                        <p class="login-subtitle">Access your AutoSetup account</p>
+                    </div>
+
+                    <form id="clientLoginForm" class="login-form" onsubmit="handleClientLogin(event)">
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="login-email">Email Address *</label>
+                            <input 
+                                type="email" 
+                                id="login-email" 
+                                name="email" 
+                                placeholder="your@email.com"
+                                required
+                            >
+                            <small class="error-message" id="email-error"></small>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <label for="login-password">Password *</label>
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                                minlength="6"
+                            >
+                            <small class="error-message" id="password-error"></small>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="remember-me" name="remember">
+                            <label for="remember-me" style="margin: 0; display: inline;">Remember me</label>
+                        </div>
+
+                        <!-- Login Buttons -->
+                        <div style="display:flex; gap:1rem; align-items:center;">
+                            <button type="submit" class="btn-login">Sign In</button>
+                            <button type="button" id="send-otp-btn" class="btn-login" style="background:#06b6d4;">Send OTP</button>
+                        </div>
+
+                        <!-- OTP Section (hidden initially) -->
+                        <div id="otp-section" style="display:none; margin-top:1rem;">
+                            <label for="otp-input">Enter OTP</label>
+                            <input type="text" id="otp-input" placeholder="6-digit OTP" maxlength="6">
+                            <small id="otp-note" style="display:block; color:var(--text-light); margin-top:6px;"></small>
+                            <div style="margin-top:0.75rem;">
+                                <button type="button" id="verify-otp-btn" class="btn-login">Verify OTP</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Forgot Password Link -->
+                    <div class="login-footer">
+                        <p><a href="#" onclick="handleForgotPassword(event)" class="forgot-password">Forgot password?</a></p>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="auth-divider">
+                        <span>Don't have an account?</span>
+                    </div>
+
+                    <!-- Signup Link -->
+                    <div class="signup-link-section">
+                        <a href="signup.html" class="btn-signup">Create Account</a>
+                    </div>
+                </div>
+
+                <!-- Benefits Panel -->
+                <div class="login-benefits">
+                    <h3>Client Benefits</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <span class="benefit-icon">📊</span>
+                            <div>
+                                <h4>Cost Estimator</h4>
+                                <p>Get accurate automation cost estimates for your facility</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">🛒</span>
+                            <div>
+                                <h4>Equipment Catalog</h4>
+                                <p>Browse and compare hundreds of automation solutions</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">📱</span>
+                            <div>
+                                <h4>Track Orders</h4>
+                                <p>Monitor your equipment orders and delivery status</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">💬</span>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Access our expert team for consultation and support</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">🎯</span>
+                            <div>
+                                <h4>Personalized Plans</h4>
+                                <p>Get customized automation solutions for your needs</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">⚡</span>
+                            <div>
+                                <h4>Fast Deployment</h4>
+                                <p>Quick installation and commissioning of equipment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+            <p>Empowering Manufacturing Through Innovation</p>
+        </div>
+    </footer>
+
+    <script src="session-manager.js"></script>
+    <script src="currency-converter.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCurrency();
+            const selectorContainer = document.getElementById('currencySelectorNavItem');
+            if (selectorContainer) {
+                selectorContainer.innerHTML = createCurrencySelector();
+            }
+            updateNavbarForSession();
+        });
+
+        // Handle Client Login
+        function handleClientLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            // Clear error messages
+            document.getElementById('email-error').textContent = '';
+            document.getElementById('password-error').textContent = '';
+
+            // Validation
+            if (!email) {
+                document.getElementById('email-error').textContent = 'Email is required';
+                return;
+            }
+
+            if (!password) {
+                document.getElementById('password-error').textContent = 'Password is required';
+                return;
+            }
+
+            // Demo authentication (in production, this would verify against a server)
+            // Store client credentials in localStorage
+            localStorage.setItem('clientLoggedIn', 'true');
+            localStorage.setItem('clientEmail', email);
+            localStorage.setItem('clientName', email.split('@')[0]);
+
+            // store session for use in cart/invoice (sessionStorage)
+            sessionStorage.setItem('clientSession', JSON.stringify({ name: email.split('@')[0], email: email }));
+
+            if (rememberMe) {
+                localStorage.setItem('rememberClientLogin', 'true');
+            }
+
+            // Show success message
+            const form = document.getElementById('clientLoginForm');
+            form.innerHTML = `
+                <div class="success-message" style="margin-bottom: 1.5rem;">
+                    <h3>✓ Login Successful!</h3>
+                    <p>Redirecting to your dashboard...</p>
+                </div>
+            `;
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+
+        // OTP Flow
+        function generateOTP() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        document.getElementById('send-otp-btn').addEventListener('click', function() {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) {
+                document.getElementById('email-error').textContent = 'Please enter your email to receive OTP';
+                return;
+            }
+            const otp = generateOTP();
+            const ts = Date.now();
+            localStorage.setItem('demo_otp', otp);
+            localStorage.setItem('demo_otp_email', email);
+            localStorage.setItem('demo_otp_ts', ts.toString());
+
+            // Show OTP section
+            document.getElementById('otp-section').style.display = 'block';
+            document.getElementById('otp-note').textContent = 'OTP sent to ' + email + ' (demo mode: OTP is ' + otp + ')';
+        });
+
+        document.getElementById('verify-otp-btn').addEventListener('click', function() {
+            const entered = document.getElementById('otp-input').value.trim();
+            const stored = localStorage.getItem('demo_otp');
+            const storedEmail = localStorage.getItem('demo_otp_email');
+            const email = document.getElementById('login-email').value.trim();
+
+            if (!entered) {
+                alert('Please enter the OTP');
+                return;
+            }
+
+            if (email !== storedEmail) {
+                alert('Email does not match the OTP recipient');
+                return;
+            }
+
+            const ts = parseInt(localStorage.getItem('demo_otp_ts') || '0', 10);
+            if (Date.now() - ts > 5 * 60 * 1000) { // 5 minutes
+                alert('OTP expired. Please request a new one.');
+                return;
+            }
+
+            if (entered === stored) {
+                // Successful OTP verification
+                localStorage.setItem('clientLoggedIn', 'true');
+                localStorage.setItem('clientEmail', email);
+                localStorage.setItem('clientName', email.split('@')[0]);
+                sessionStorage.setItem('clientSession', JSON.stringify({ name: email.split('@')[0], email: email }));
+                alert('Login successful via OTP. Redirecting...');
+                setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+            } else {
+                alert('Invalid OTP.');
+            }
+        });
+
+        // Handle Forgot Password
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            alert('Password reset functionality will be available soon.\n\nPlease contact our support team at support@autosetup.com');
+        }
+    </script>
+</body>
+</html>

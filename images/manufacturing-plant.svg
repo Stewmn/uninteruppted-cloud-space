@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ecfdf5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d1fae5;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="factoryGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#6b7280;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9ca3af;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#bgGradient2)"/>
+  
+  <!-- Factory Building Structure -->
+  <g id="factory">
+    <!-- Main building -->
+    <rect x="100" y="300" width="400" height="400" fill="url(#factoryGradient)"/>
+    
+    <!-- Roof -->
+    <polygon points="100,300 300,100 500,300" fill="#4b5563"/>
+    
+    <!-- Side wall -->
+    <rect x="500" y="300" width="100" height="400" fill="#5a6370"/>
+    
+    <!-- Factory windows -->
+    <rect x="150" y="350" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    <rect x="250" y="350" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    <rect x="350" y="350" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    
+    <rect x="150" y="450" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    <rect x="250" y="450" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    <rect x="350" y="450" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    
+    <rect x="150" y="550" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    <rect x="250" y="550" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    <rect x="350" y="550" width="50" height="50" fill="#fbbf24" opacity="0.8"/>
+    
+    <!-- Smokestack -->
+    <rect x="270" y="50" width="60" height="100" fill="#6b7280"/>
+    
+    <!-- Smoke particles coming out (animated circles) -->
+    <circle cx="300" cy="30" r="8" fill="#d1d5db" opacity="0.6"/>
+    <circle cx="310" cy="20" r="10" fill="#d1d5db" opacity="0.4"/>
+    <circle cx="290" cy="15" r="9" fill="#d1d5db" opacity="0.5"/>
+  </g>
+  
+  <!-- Assembly Line (Center) -->
+  <g id="assembly-line" transform="translate(800, 400)">
+    <!-- Conveyor supports -->
+    <rect x="-300" y="100" width="15" height="150" fill="#4b5563"/>
+    <rect x="285" y="100" width="15" height="150" fill="#4b5563"/>
+    
+    <!-- Main conveyor belt -->
+    <ellipse cx="-285" cy="100" rx="15" ry="18" fill="#374151"/>
+    <rect x="-270" y="82" width="540" height="36" fill="#059669"/>
+    <ellipse cx="285" cy="100" rx="15" ry="18" fill="#374151"/>
+    
+    <!-- Products on conveyor -->
+    <rect x="-200" y="75" width="40" height="50" fill="#2563eb" rx="3"/>
+    <rect x="-100" y="75" width="40" height="50" fill="#2563eb" rx="3"/>
+    <rect x="0" y="75" width="40" height="50" fill="#2563eb" rx="3"/>
+    <rect x="100" y="75" width="40" height="50" fill="#2563eb" rx="3"/>
+    <rect x="200" y="75" width="40" height="50" fill="#2563eb" rx="3"/>
+    
+    <!-- Robotic arm above conveyor -->
+    <g transform="translate(0, -80)">
+      <rect x="-15" y="0" width="30" height="40" fill="#dc2626"/>
+      <circle cx="0" cy="40" r="15" fill="#b91c1c"/>
+      <line x1="0" y1="55" x2="-60" y2="100" stroke="#991b1b" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="-60" cy="100" r="13" fill="#b91c1c"/>
+      
+      <!-- End effector -->
+      <line x1="-60" y1="113" x2="-80" y2="150" stroke="#7f1d1d" stroke-width="10" stroke-linecap="round"/>
+      <rect x="-95" y="150" width="30" height="25" fill="#b91c1c" rx="3"/>
+    </g>
+    
+    <!-- Label -->
+    <text x="0" y="180" font-size="22" font-weight="bold" fill="#059669" text-anchor="middle">Assembly Line</text>
+  </g>
+  
+  <!-- Right side: Quality Control Station -->
+  <g id="quality-control" transform="translate(1500, 350)">
+    <!-- Station structure -->
+    <rect x="-80" y="0" width="160" height="200" fill="#374151" rx="5"/>
+    
+    <!-- Camera mount -->
+    <rect x="-50" y="-60" width="100" height="15" fill="#4b5563"/>
+    <circle cx="0" cy="-52" r="30" fill="#9ca3af"/>
+    <circle cx="0" cy="-52" r="20" fill="#1f2937"/>
+    <circle cx="-8" cy="-58" r="6" fill="#60a5fa" filter="url(#glow)"/>
+    
+    <!-- Quality check display -->
+    <rect x="-60" y="20" width="120" height="80" fill="#111827" rx="3"/>
+    <text x="0" y="45" font-size="14" fill="#10b981" text-anchor="middle" font-family="monospace" font-weight="bold">PASS</text>
+    <text x="0" y="65" font-size="12" fill="#10b981" text-anchor="middle" font-family="monospace">Quality: 98%</text>
+    
+    <!-- Status LEDs -->
+    <circle cx="-40" cy="120" r="8" fill="#10b981" filter="url(#glow)"/>
+    <circle cx="-15" cy="120" r="8" fill="#10b981" filter="url(#glow)"/>
+    <circle cx="10" cy="120" r="8" fill="#6b7280"/>
+    <circle cx="35" cy="120" r="8" fill="#6b7280"/>
+    
+    <!-- Label -->
+    <text x="0" y="170" font-size="18" font-weight="bold" fill="#374151" text-anchor="middle">Quality Control</text>
+  </g>
+  
+  <!-- Left side: Safety Equipment -->
+  <g id="safety" transform="translate(300, 350)">
+    <!-- Safety barrier -->
+    <rect x="0" y="0" width="200" height="70" fill="#f59e0b"/>
+    <line x1="0" y1="35" x2="200" y2="35" stroke="#7c2d12" stroke-width="3" stroke-dasharray="20,20"/>
+    
+    <!-- Warning sign -->
+    <polygon points="100,100 80,150 120,150" fill="#f59e0b"/>
+    <text x="100" y="130" font-size="40" text-anchor="middle">⚠</text>
+    
+    <!-- Emergency stop button -->
+    <circle cx="100" cy="220" r="35" fill="#dc2626" filter="url(#glow)"/>
+    <circle cx="100" cy="220" r="28" fill="#b91c1c"/>
+    <text x="100" y="235" font-size="14" fill="white" text-anchor="middle" font-weight="bold">E-STOP</text>
+    
+    <!-- Label -->
+    <text x="100" y="290" font-size="18" font-weight="bold" fill="#b45309" text-anchor="middle">Safety Zone</text>
+  </g>
+  
+  <!-- Performance metrics at bottom -->
+  <g id="metrics" transform="translate(960, 850)">
+    <!-- Title -->
+    <text x="0" y="-20" font-size="24" font-weight="bold" fill="#374151" text-anchor="middle">Real-Time Performance</text>
+    
+    <!-- Metric 1: Production Rate -->
+    <g transform="translate(-300, 0)">
+      <rect x="-60" y="0" width="120" height="80" fill="white" rx="5" opacity="0.9"/>
+      <text x="0" y="25" font-size="14" fill="#374151" text-anchor="middle" font-weight="bold">Production</text>
+      <text x="0" y="50" font-size="24" fill="#10b981" text-anchor="middle" font-weight="bold">850/hr</text>
+      <text x="0" y="70" font-size="12" fill="#6b7280" text-anchor="middle">Units</text>
+    </g>
+    
+    <!-- Metric 2: Downtime -->
+    <g transform="translate(0, 0)">
+      <rect x="-60" y="0" width="120" height="80" fill="white" rx="5" opacity="0.9"/>
+      <text x="0" y="25" font-size="14" fill="#374151" text-anchor="middle" font-weight="bold">Downtime</text>
+      <text x="0" y="50" font-size="24" fill="#10b981" text-anchor="middle" font-weight="bold">0.5%</text>
+      <text x="0" y="70" font-size="12" fill="#6b7280" text-anchor="middle">Monthly</text>
+    </g>
+    
+    <!-- Metric 3: Error Rate -->
+    <g transform="translate(300, 0)">
+      <rect x="-60" y="0" width="120" height="80" fill="white" rx="5" opacity="0.9"/>
+      <text x="0" y="25" font-size="14" fill="#374151" text-anchor="middle" font-weight="bold">Error Rate</text>
+      <text x="0" y="50" font-size="24" fill="#10b981" text-anchor="middle" font-weight="bold">0.2%</text>
+      <text x="0" y="70" font-size="12" fill="#6b7280" text-anchor="middle">Defects</text>
+    </g>
+  </g>
+</svg>

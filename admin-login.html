@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - AutoSetup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><a href="user-type.html">AutoSetup</a></div>
+            <ul class="nav-links">
+                <li><a href="user-type.html">Back</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Login Section -->
+    <section class="admin-login-section">
+        <div class="container">
+            <div class="admin-login-wrapper">
+                <!-- Login Form -->
+                <div class="admin-login-container">
+                    <!-- Step 1: Email Verification -->
+                    <div id="step1-email" class="login-step active">
+                        <h2>Admin Login</h2>
+                        <p class="login-subtitle">Verify your email address with OTP</p>
+                        
+                        <form id="emailForm" onsubmit="handleEmailSubmit(event)">
+                            <div class="form-group">
+                                <label for="adminEmail">Email Address *</label>
+                                <input 
+                                    type="email" 
+                                    id="adminEmail" 
+                                    name="adminEmail" 
+                                    placeholder="Enter your admin email"
+                                    required
+                                >
+                                <small class="error-message" id="email-error"></small>
+                            </div>
+
+                            <div class="security-info">
+                                <span class="info-icon">ℹ️</span>
+                                <p>An OTP will be sent to your registered email address</p>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Send OTP</button>
+
+                            <p class="login-link"><a href="user-type.html">← Back to Role Selection</a></p>
+                        </form>
+                    </div>
+
+                    <!-- Step 2: OTP Verification -->
+                    <div id="step2-otp" class="login-step">
+                        <h2>Verify OTP</h2>
+                        <p class="login-subtitle">Enter the OTP sent to your email</p>
+                        
+                        <form id="otpForm" onsubmit="handleOTPSubmit(event)">
+                            <div class="otp-email-display">
+                                <p>Email: <strong id="displayEmail"></strong></p>
+                                <a href="#" onclick="goBackToEmail(event)" class="change-email">Change email</a>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="otpCode">OTP Code *</label>
+                                <div class="otp-input-group">
+                                    <input 
+                                        type="text" 
+                                        id="otpCode" 
+                                        name="otpCode" 
+                                        placeholder="000000"
+                                        maxlength="6"
+                                        required
+                                        pattern="[0-9]{6}"
+                                    >
+                                </div>
+                                <small class="hint">6-digit code sent to your email</small>
+                                <small class="error-message" id="otp-error"></small>
+                            </div>
+
+                            <div class="otp-timer">
+                                <small>Expires in: <strong id="timer">2:00</strong></small>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Verify OTP</button>
+
+                            <div class="resend-otp">
+                                <p>Didn't receive the code?</p>
+                                <button type="button" id="resendBtn" onclick="resendOTP()" disabled>
+                                    Resend OTP (<span id="resendTimer">30</span>s)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Step 3: Success -->
+                    <div id="step3-success" class="login-step">
+                        <div class="success-container">
+                            <div class="success-icon">✓</div>
+                            <h2>Login Successful</h2>
+                            <p>Redirecting to admin dashboard...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="admin-security-info">
+                    <h3>🔒 Security Features</h3>
+                    <div class="security-feature">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h4>Email OTP Verification</h4>
+                            <p>Two-factor authentication using your email</p>
+                        </div>
+                    </div>
+                    <div class="security-feature">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h4>Session Management</h4>
+                            <p>Automatic logout for security</p>
+                        </div>
+                    </div>
+                    <div class="security-feature">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h4>Encrypted Data</h4>
+                            <p>All client information is encrypted</p>
+                        </div>
+                    </div>
+                    <div class="security-feature">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h4>Activity Logging</h4>
+                            <p>All admin actions are logged for audit</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AutoSetup. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="session-manager.js"></script>
+    <script src="admin-auth.js"></script>
+</body>
+</html>
